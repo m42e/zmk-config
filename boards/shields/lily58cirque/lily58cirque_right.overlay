@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "lily58.dtsi"
+#include "lily58cirque.dtsi"
 
 &default_transform {
     col-offset = <6>;
@@ -21,12 +21,14 @@
         ;
 };
 
-
-
-// Enable custom i2c for the Right side
+/* UART TX shares D1 with DR. USB logging uses CDC ACM. */
+&uart0 {
+    status = "disabled";
+};
 
 &pro_micro_i2c {
     status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
 
     glidepoint: glidepoint@2a {
         compatible = "cirque,pinnacle";
@@ -39,14 +41,6 @@
     };
 };
 
-&i2c0_default {
-    group1 {
-      bias-pull-up;
-    };
-
-};
-
-// Overrides for the input-split child node
 &glidepoint_split {
     device = <&glidepoint>;
 };

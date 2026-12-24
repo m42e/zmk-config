@@ -1,15 +1,15 @@
 file_format: "1"
-id: lily58
-name: Lily58
+id: lily58cirque
+name: Lily58 Cirque
 type: shield
 url: https://github.com/kata0510/Lily58
 requires: [pro_micro]
-exposes: [i2c_oled]
+exposes: [i2c_oled] # Physical header for nice_view_adapter on the left
 features:
   - keys
   - display
   - studio
   - pointer
 siblings:
-  - lily58_left
-  - lily58_right
+  - lily58cirque_left
+  - lily58cirque_right
