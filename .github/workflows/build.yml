@@ -3,10 +3,11 @@ on:
   workflow_dispatch:  # can be triggered manually
   push:               # automatically run on changes to following paths
     paths:
-      - "config/*"
-      - "boards/*"
-      - "zephyr/*"
-      - "config/*.dtsi"
+      - "build.yaml"
+      - ".github/workflows/build.yml"
+      - "config/**"
+      - "boards/**"
+      - "zephyr/**"
 
 jobs:
   build:
