@@ -13,6 +13,10 @@ static const struct i2c_dt_spec bus = I2C_DT_SPEC_GET(PAD);
 void cirque_diag_poll(uint8_t status, bool failed, bool submitted);
 #endif
 
+#ifdef LILY58CIRQUE_DR_TEST
+bool cirque_dr_test_hold(uint8_t status, bool failed);
+#endif
+
 static void poll_pad(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(poll_work, poll_pad);
 
@@ -24,6 +28,12 @@ static void poll_pad(struct k_work *work) {
     bool failed = rc != 0 || status == 0xff;
     bool pending = !failed && (status & PINNACLE_STATUS1_SW_DR);
 
+#ifdef LILY58CIRQUE_DR_TEST
+    if (cirque_dr_test_hold(status, failed)) {
+        k_work_reschedule(&poll_work, K_MSEC(50));
+        return;
+    }
+#endif
     if (pending) {
         /* Same two operations as pinnacle_gpio_cb in cirque-input-module
          * 7eaf1286. in_int tells the driver to clear STATUS1 after reading. */
