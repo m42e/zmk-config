@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: lily58cirque}
 layers:
-  default:
+  Basis:
   - '`'
   - '1'
   - '2'
@@ -13,7 +13,7 @@ layers:
   - '9'
   - '0'
   - {t: BACKSPACE, s: DELETE}
-  - {t: TAB, h: lower}
+  - {t: TAB, h: Num}
   - Q
   - W
   - E
@@ -51,74 +51,15 @@ layers:
   - .
   - /
   - {t: '=', h: RCTRL}
-  - {t: LEFT ALT, h: '5'}
+  - LEFT ALT
   - LGUI
-  - {t: ESCAPE, h: raise}
-  - {t: ENTER, h: braces}
+  - {t: ESCAPE, h: Nav}
+  - {t: ENTER, h: Sym}
   - SPACE
-  - {t: BACKSPACE, h: lower}
-  - {t: '5', h: toggle}
+  - {t: BACKSPACE, h: Num}
+  - {t: Umlaut, h: sticky}
   - '|'
-  lower:
-  - BT CLR
-  - {t: BT, h: '0'}
-  - {t: BT, h: '1'}
-  - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
-  - BT CLR ALL
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '&disconnect_all'
-  - {t: F1, type: held}
-  - F2
-  - F3
-  - F4
-  - F5
-  - F6
-  - F7
-  - F8
-  - F9
-  - F10
-  - F11
-  - F12
-  - '`'
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - (
-  - )
-  - '~'
-  - {t: ▽, type: trans}
-  - EP ON
-  - EP OFF
-  - EP TOG
-  - {t: ▽, type: trans}
-  - OUT TOG
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '-'
-  - KP PLUS
-  - '{'
-  - '}'
-  - '|'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  raise:
+  Num:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -131,44 +72,103 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '`'
-  - {t: ▽, type: trans}
-  - ''
-  - ''
-  - PRINTSCREEN
-  - ''
-  - HOME
-  - PAGE DOWN
-  - PAGE UP
-  - END
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - F1
   - F2
   - F3
   - F4
   - F5
   - F6
-  - LEFT
-  - DOWN ARROW
-  - UP ARROW
-  - RIGHT
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - F7
   - F8
   - F9
   - F10
   - F11
+  - {t: ▽, type: trans}
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
   - F12
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - KP PLUS
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ':'
   - '-'
-  - '='
-  - '['
-  - ']'
-  - \
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Nav:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - '&mkp MCLK'
+  - '&mkp RCLK'
+  - '&mkp LCLK'
+  - '&screenshot'
+  - '&ok_line_start'
+  - PAGE DOWN
+  - PG UP
+  - '&ok_line_end'
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - LGUI
+  - LALT
+  - LCTRL
+  - LSHIFT
+  - '&caps_word'
+  - LEFT
+  - DOWN
+  - UP
+  - RIGHT
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '&ok_undo'
+  - '&ok_cut'
+  - '&ok_copy'
+  - '&ok_paste'
+  - '&ok_redo'
+  - ''
+  - ''
+  - '&ok_prev_word'
+  - '&del_word'
+  - DEL
+  - '&ok_next_word'
+  - ''
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
@@ -177,9 +177,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  numpad: ['', '', '', '', '', '', '', KP DIVIDE, KP ASTERISK, Gui+KP SUBTRACT, '', '', '', '', '', '', '', '', KP 7, KP 8, KP 9, KP PLUS, '', '', '', '', '', '',
-    '', '', KP 4, KP 5, KP 6, KP ENTER, '', '', '', '', '', '', '', '', '', '', KP 1, KP 2, KP 3, KP DOT, KP COMMA, '', '', '', '', '', KP 0, '', '', '']
-  braces:
+  Sym:
+  - {t: ▽, type: trans}
   - ''
   - ''
   - ''
@@ -190,79 +189,78 @@ layers:
   - ''
   - ''
   - ''
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '`'
   - '!'
   - '"'
   - ''''
-  - ','
+  - '@'
   - '='
   - +
   - '-'
   - '*'
   - /
   - ''
-  - ''
+  - {t: ▽, type: trans}
   - <
   - '['
   - '{'
   - (
   - '&double_it AMPERSAND'
-  - '&double_it PIPE'
+  - _
   - )
   - '}'
   - ']'
   - '>'
   - '&double_it SLASH'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - '~'
+  - ^
+  - $
+  - '#'
+  - '&'
   - ;
   - ':'
-  - _
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - {type: held}
-  - SPACE
-  - ''
-  - ''
-  - ''
-  '5':
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - '&double_it PIPE'
+  - '|'
+  - \
+  - '%'
+  - '?'
   - {t: ▽, type: trans}
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Umlaut:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '&euro'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: '&umlaut_u', s: '&umlaut_capital_u'}
-  - ''
+  - {t: ▽, type: trans}
   - {t: '&umlaut_o', s: '&umlaut_capital_o'}
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: '&umlaut_a', s: '&umlaut_capital_a'}
   - '&esszet'
@@ -275,15 +273,76 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  System:
+  - BT CLR
+  - {t: BT, h: '0'}
+  - {t: BT, h: '1'}
+  - {t: BT, h: '2'}
+  - {t: BT, h: '3'}
+  - {t: BT, h: '4'}
+  - BT CLR ALL
+  - ''
+  - ''
+  - ''
+  - ''
+  - '&disconnect_all'
+  - {t: '&bootloader', type: held}
   - ''
   - ''
   - ''
   - ''
   - ''
   - ''
+  - BRI DN
+  - BRI UP
+  - ''
+  - ''
+  - '&bootloader'
+  - ''
+  - '&host HOST_WIN'
+  - '&host HOST_MAC'
+  - '&host HOST_LIN'
+  - '&host HOST_IOS'
+  - '&host HOST_AUTO'
+  - PREV
+  - VOL DN
+  - VOL UP
+  - NEXT
   - ''
   - ''
   - ''
+  - EP ON
+  - EP OFF
+  - EP TOG
+  - ''
+  - OUT TOG
+  - ''
+  - ''
+  - ''
+  - MUTE
+  - PP
   - ''
   - ''
   - ''
@@ -293,14 +352,5 @@ layers:
   - ''
   - ''
   - {t: ▽, type: trans}
-  - {t: '5', h: toggle}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - ''
-combos:
-- p: [54, 53]
-  k: lower
-- p: [5, 4, 3, 2]
-  k: BT CLR ALL
-- p: [6, 7, 8, 9]
-  k: BT CLR ALL
+  - ''
