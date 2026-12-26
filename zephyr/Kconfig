@@ -1,0 +1,21 @@
+config LILY58_HOST_OS
+    bool "Remember the operating system per USB/Bluetooth endpoint"
+    default y
+    depends on ZMK_OSKEY_STATE
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config LILY58_OS_DETECT_USB
+    bool "Guess the operating system from the USB enumeration"
+    default y
+    depends on LILY58_HOST_OS && USB_DEVICE_STACK
+    select USB_DEVICE_BOS
+
+config LILY58_OS_DETECT_BLE
+    bool "Guess the operating system from Bluetooth attribute reads"
+    default y
+    depends on LILY58_HOST_OS && ZMK_BLE
+
+config LILY58_HOST_OS_DISPLAY
+    bool "Show the operating system on the nice!view"
+    default y
+    depends on LILY58_HOST_OS && NICE_VIEW_WIDGET_STATUS

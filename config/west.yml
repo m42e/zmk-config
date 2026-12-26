@@ -6,6 +6,8 @@ manifest:
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
     - name: halfdane
       url-base: https://github.com/halfdane
+    - name: mentaldesk
+      url-base: https://github.com/mentaldesk
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -14,5 +16,9 @@ manifest:
     - name: cirque-input-module
       remote: halfdane
       revision: 7eaf1286f361a3fcaf468b233ad29665d5987135
+    # Branch v0.3.0, passend zu ZMK v0.3. Bei einem ZMK-Update mit anheben.
+    - name: oskey
+      remote: mentaldesk
+      revision: 503b24377f1279803e3f53255b796bfe91f4b0da
   self:
     path: config

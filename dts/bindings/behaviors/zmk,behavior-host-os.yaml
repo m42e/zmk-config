@@ -1,0 +1,5 @@
+description: Assign an operating system (HOST_*) to the endpoint in use and remember it
+
+compatible: "zmk,behavior-host-os"
+
+include: one_param.yaml
