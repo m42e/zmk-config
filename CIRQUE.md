@@ -10,7 +10,7 @@ Die Matrix verwendet nun `lily58cirque_left` und `lily58cirque_right`.
 Der linke nice!view-Adapter nutzt die Displayleiste für SPI. Rechts nutzt
 der Pinnacle die vorhandenen I²C-Pins D2/D3 bei 100 kHz und D1 als aktiven
 High-Interrupt. Der Treiber aus `halfdane/cirque-input-module` meldet
-relative Bewegungen. Tippen ist deaktiviert. Wie in der
+relative Bewegungen. Tippen auf das Pad ist aktiviert. Wie in der
 [ZMK-Dokumentation](https://zmk.dev/docs/hardware-integration/pointing)
 beschrieben, verbindet Split-ID 0 das physische Gerät rechts über BLE mit dem
 Listener links. Nur die linke Hälfte sendet HID-Berichte an den Host.
@@ -69,29 +69,39 @@ erst beide Hälften neu starten. Nur als letzte Maßnahme auf beiden Hälften
 erneut installieren und das alte Bluetooth-Gerät am Host entfernen und neu koppeln.
 Ein Reset behebt keinen fehlgeschlagenen I²C-Zugriff.
 
-## Bewegung ohne DR-Interrupt
+## DR-Interrupt und optionales Polling
 
-Im Hardwaretest lieferte das Trackpad 53 Bewegungspakete über I²C. Der
-Mauszeiger bewegte sich, obwohl der GPIO-Zähler bei null blieb. Die genaue
-Ursache des ausbleibenden Interrupts ist offen.
+Beide rechten Builds verarbeiten Bewegungen über den DR-Interrupt an D1. Die
+Firmware fragt das Pad im Normalbetrieb nicht zusätzlich ab.
 
-Beide rechten Builds fragen deshalb STATUS1 dauerhaft im Wachzustand ab.
-Bei gesetztem SW_DR (0x04) startet `zephyr/pinnacle_poll.c` dieselbe
-Paketverarbeitung wie der DR-Interrupt. Nur der Pinnacle-Treiber liest und
+In einem früheren Hardwaretest lieferte das Trackpad 53 Bewegungspakete über
+I²C, obwohl der GPIO-Zähler bei null blieb. Für solche Fälle lässt sich
+Polling zur Diagnose einschalten. Dazu in `build.yaml` beim betreffenden
+rechten Build die `cmake-args` ergänzen:
+
+```yaml
+cmake-args: -DLILY58CIRQUE_ENABLE_POLLING=ON
+```
+
+Dann fragt `zephyr/pinnacle_poll.c` STATUS1 dauerhaft im Wachzustand ab und
+startet bei gesetztem SW_DR (0x04) dieselbe Paketverarbeitung wie der
+DR-Interrupt. Nur der Pinnacle-Treiber liest und
 quittiert die Bewegungspakete. Dieser Zugriff auf `struct pinnacle_data`
 ist an die in `config/west.yml` festgelegte Treiberversion gebunden.
 Bei einem Treiberwechsel die Verarbeitung und das Quittieren erneut prüfen.
 
 Nach Bewegung beträgt die Pause zwischen Abfragen 12 ms, nach einer halben
 Sekunde ohne Daten 60 ms und im ZMK-Leerlauf 150 ms. Bei Fehlern wartet
-die Firmware 500 ms. Polling kann die Akkulaufzeit verkürzen. Nach dem
-Tiefschlaf die Tastatur mit einer Taste aufwecken.
+die Firmware 500 ms. Polling kann die Akkulaufzeit verkürzen.
 
-Im Debug-Log zählt `edges` beobachtete DR-Interrupts, `queued` die per
+Nur mit Polling erscheint im Debug-Log jede Sekunde eine Zeile `poll STATUS1=…`.
+Darin zählt `edges` beobachtete DR-Interrupts, `queued` die per
 Polling eingeplanten Lesevorgänge und `split` die übergebenen Input-Events.
 `errors` zählt Fehler beim Abfragen des Status und Einplanen der Arbeit.
 Ein kurzer DR-Impuls kann zwischen den angezeigten Pegelwerten liegen.
+
 Beim Test auch nach über 70 Sekunden und nach einer längeren Pause streichen.
+Nach dem Tiefschlaf die Tastatur mit einer Taste aufwecken.
 
 ## Build-Prüfung
 
