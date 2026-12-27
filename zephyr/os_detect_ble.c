@@ -1,9 +1,9 @@
 /*
- * Erkennt das Betriebssystem daran, welche Bluetooth-Merkmale es nach dem
- * Koppeln liest. Beobachtet nur, jede Leseanfrage laeuft normal weiter.
- * Abgeleitet von cormoran/zmk-feature-os-detection (MIT, LICENSE.os-detection).
- * Das Original braucht bt_gatt_authorization_cb_register() aus neuerem Zephyr.
- * In Zephyr 3.5 (ZMK v0.3) ruft ATT an derselben Stelle bt_gatt_check_perm() auf.
+ * Detects the operating system by which Bluetooth characteristics it reads after
+ * pairing. Only observes; every read request proceeds as usual.
+ * Derived from cormoran/zmk-feature-os-detection (MIT, LICENSE.os-detection).
+ * The original needs bt_gatt_authorization_cb_register() from a newer Zephyr.
+ * In Zephyr 3.5 (ZMK v0.3), ATT calls bt_gatt_check_perm() at the same point.
  */
 #include <string.h>
 #include <zephyr/bluetooth/conn.h>
@@ -67,7 +67,7 @@ static void observe(struct bt_conn *conn, const struct bt_gatt_attr *attr) {
     } else if (bt_uuid_cmp(attr->uuid, BT_UUID_GAP_APPEARANCE) == 0) {
         p->fp.appearance = true;
     } else {
-        return; /* z. B. Akkustand, wird staendig abgefragt */
+        return; /* e.g. battery level, which is polled constantly */
     }
     k_work_reschedule(&p->work, K_MSEC(SETTLE_MS));
 }

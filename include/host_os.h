@@ -12,9 +12,9 @@ struct zmk_host_os_changed {
 };
 ZMK_EVENT_DECLARE(zmk_host_os_changed);
 
-/* HOST_* des gerade benutzten Anschlusses (USB oder Bluetooth-Profil). */
+/* HOST_* of the endpoint in use (USB or Bluetooth profile). */
 uint8_t host_os_get(void);
 
-/* Meldung der Erkennung fuer einen Anschluss. */
+/* Reports the detection result for an endpoint. */
 void host_os_detected(int slot, uint8_t os);
 void os_detect_ble_restart(int profile);

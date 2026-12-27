@@ -1,9 +1,9 @@
 /*
- * Merkt sich je Anschluss (USB, Bluetooth-Profil 1-5) das Betriebssystem und
- * gibt es an OSKey weiter. OSKey selbst kennt nur einen globalen Wert, der nach
- * jedem Neustart und Tiefschlaf wieder auf dem Standard steht.
+ * Remembers the operating system per endpoint (USB, Bluetooth profiles 1-5) and
+ * passes it on to OSKey. OSKey itself only knows one global value, which returns
+ * to the default after every restart and deep sleep.
  *
- * Reihenfolge: von Hand gesetzt > erkannt > Standard aus Kconfig.
+ * Precedence: set by hand > detected > default from Kconfig.
  */
 #define DT_DRV_COMPAT zmk_behavior_host_os
 
@@ -81,8 +81,8 @@ void host_os_detected(int slot, uint8_t os) {
     if (slot < 0 || slot >= SLOTS || hosts.detected[slot] == os) {
         return;
     }
-    /* Gekoppelte Geraete lesen beim Wiederverbinden oft nur noch einen Teil der
-     * Merkmale. Bei Bluetooth zaehlt deshalb die erste Erkennung. */
+    /* On reconnect, bonded hosts often read only some of the characteristics.
+     * For Bluetooth, the first detection therefore counts. */
     if (slot != HOST_SLOT_USB && hosts.detected[slot] != HOST_UNKNOWN) {
         return;
     }
@@ -102,7 +102,7 @@ static void restart_detection(int slot) {
     save();
 }
 
-/* Geloeschte Kopplung: das naechste Geraet auf diesem Profil faengt neu an. */
+/* Cleared bond: the next host on this profile starts from scratch. */
 static void forget_cleared_profiles(void) {
 #if IS_ENABLED(CONFIG_ZMK_BLE)
     static bool bonded[ZMK_BLE_PROFILE_COUNT];

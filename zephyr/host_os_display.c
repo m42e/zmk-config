@@ -1,7 +1,7 @@
 /*
- * Ersetzt auf dem nice!view-Statusbild das WPM-Feld durch zwei Zeilen: oben das
- * Betriebssystem, darunter die WPM-Kurve in halber Hoehe. Alles andere zeichnet
- * weiterhin das Original-Widget; ergaenzt wird es ueber --wrap beim Anlegen.
+ * Replaces the WPM field on the nice!view status screen with two rows: the
+ * operating system on top, the WPM graph at half height below. The original widget
+ * still draws everything else; --wrap hooks into its creation to add this field.
  */
 #include <stdio.h>
 #include <zephyr/kernel.h>
@@ -102,7 +102,7 @@ int __real_zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *pa
 int __wrap_zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     const int rc = __real_zmk_widget_status_init(widget, parent);
 
-    /* Das Display ist um 90 Grad gedreht: "oben" liegt am rechten Rand. */
+    /* The display is rotated by 90 degrees: "top" is at the right edge. */
     lv_obj_t *field = lv_obj_create(widget->obj);
     lv_obj_remove_style_all(field);
     lv_obj_clear_flag(field, LV_OBJ_FLAG_SCROLLABLE);

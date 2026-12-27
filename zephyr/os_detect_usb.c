@@ -1,7 +1,7 @@
 /*
- * Erkennt das Betriebssystem daran, wie es beim Einstecken die USB-Deskriptoren
- * liest. Beobachtet nur, die Antworten bleiben unveraendert.
- * Abgeleitet von cormoran/zmk-feature-os-detection (MIT, LICENSE.os-detection).
+ * Detects the operating system by how it reads the USB descriptors when plugged
+ * in. Only observes; the responses stay unchanged.
+ * Derived from cormoran/zmk-feature-os-detection (MIT, LICENSE.os-detection).
  */
 #include <string.h>
 #include <zephyr/init.h>
@@ -15,9 +15,9 @@
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 /*
- * CONFIG_USB_DEVICE_BOS laesst den Host nach dem BOS-Deskriptor fragen. Zephyr
- * liefert ihn ohne registrierte Faehigkeit ungueltig aus, und Windows bricht
- * dann die Einrichtung ab. Deshalb die neutrale Angabe "kein LPM".
+ * CONFIG_USB_DEVICE_BOS makes the host ask for the BOS descriptor. Without a
+ * registered capability, Zephyr returns an invalid one and Windows then aborts
+ * the setup. Hence the neutral statement "no LPM".
  */
 USB_DEVICE_BOS_DESC_DEFINE_CAP struct usb_bos_capability_lpm bos_cap_lpm = {
     .bLength = sizeof(struct usb_bos_capability_lpm),
@@ -48,7 +48,7 @@ int __real_usb_handle_bos(struct usb_setup_packet *setup, int32_t *len, uint8_t 
 
 int __wrap_usb_handle_bos(struct usb_setup_packet *setup, int32_t *len, uint8_t **data) {
     if (setup->bRequest == USB_SREQ_SET_ADDRESS) {
-        memset(&fp, 0, sizeof(fp)); /* neue Einrichtung beginnt */
+        memset(&fp, 0, sizeof(fp)); /* a new enumeration begins */
     } else if (setup->bRequest == USB_SREQ_GET_DESCRIPTOR && usb_reqtype_is_to_host(setup)) {
         const uint8_t type = USB_GET_DESCRIPTOR_TYPE(setup->wValue);
 

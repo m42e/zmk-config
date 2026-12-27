@@ -3,21 +3,21 @@
  *
  * SPDX-License-Identifier: MIT
  *
- * Ein Daumen = ein Thema:
+ * One thumb = one topic:
  *
- *   ESC   halten  -> NAV   Pfeile auf HJKL, links Modifier, Maustasten, Clipboard
- *   ENTER halten  -> SYM   alle Programmier-Symbole; Finger auf dem Pad scrollt
- *   BSPC  halten  -> NUM   Ziffern auf der Grundreihe, F-Tasten direkt darueber
- *   ESC + BSPC    -> SYS   Bluetooth, Betriebssystem, Medien, Bootloader
- *   UML   tippen  -> der naechste Buchstabe wird zum Umlaut (a o u s, e = Euro)
+ *   hold ESC      -> NAV   arrows on HJKL, modifiers on the left, mouse buttons, clipboard
+ *   hold ENTER    -> SYM   all programming symbols; a finger on the pad scrolls
+ *   hold BSPC     -> NUM   digits on the home row, F-keys directly above
+ *   ESC + BSPC    -> SYS   Bluetooth, operating system, media, bootloader
+ *   tap UML       -> the next letter becomes an umlaut (a o u s, e = euro)
  *
- * Betriebssystem: wird beim Verbinden erkannt und je Anschluss gemerkt (USB und
- * jedes Bluetooth-Profil einzeln). Liegt die Erkennung daneben, korrigiert
- * SYS + A/S/D/F auf Windows, macOS, Linux, iOS. SYS + G erkennt neu.
+ * Operating system: detected on connect and remembered per endpoint (USB and
+ * each Bluetooth profile separately). If the detection is wrong, SYS + A/S/D/F
+ * sets Windows, macOS, Linux or iOS. SYS + G detects again.
  *
- * Umlaute brauchen am Geraet die US-Belegung:
- *   Windows      US, Alt-Codes ueber den Ziffernblock
- *   macOS, iOS   US bzw. ABC, Option-Akzente
+ * Umlauts need the US layout on the host:
+ *   Windows      US, Alt codes via the numeric keypad
+ *   macOS, iOS   US or ABC, Option accents
  *   Linux        "English (intl., with AltGr dead keys)" = us(altgr-intl)
  */
 
@@ -38,7 +38,7 @@
 #define UML 4
 #define SYS 5
 
-/* Eine Taste, drei Belegungen. Welche gilt, bestimmt OSKey. iOS nutzt die Mac-Spalte. */
+/* One key, three bindings. OSKey decides which one applies. iOS uses the Mac column. */
 #define OS_KEY(name, win, mac, lin)                                                                \
     name: name {                                                                                   \
         compatible = "zmk,behavior-os-key";                                                        \
@@ -48,15 +48,15 @@
 
 &caps_word { continue-list = <UNDERSCORE BACKSPACE DELETE MINUS>; };
 
-/* ESC, BSPC, TAB: Layer gilt, sobald darin eine Taste gedrueckt UND losgelassen
- * wurde. Kein Warten mehr, und "ESC, dann schnell j" bleibt ESC + j. */
+/* ESC, BSPC, TAB: the layer applies once a key in it has been pressed AND
+ * released. No more waiting, and "ESC, then a quick j" stays ESC + j. */
 &lt {
     flavor = "balanced";
     tapping-term-ms = <200>;
     quick-tap-ms = <175>;
 };
 
-/* ' und = am rechten Rand: schnelles Weitertippen loest kein Shift/Strg mehr aus. */
+/* ' and = on the right edge: typing on quickly no longer triggers Shift/Ctrl. */
 &mt {
     flavor = "balanced";
     tapping-term-ms = <200>;
@@ -77,8 +77,8 @@
 
 / {
     behaviors {
-        /* ENTER/SYM: jeder Tastendruck waehrend des Haltens zaehlt als Symbol,
-         * damit nie versehentlich ein Enter abgeschickt wird. */
+        /* ENTER/SYM: every key press while holding counts as a symbol,
+         * so that an Enter is never sent by accident. */
         lt_sym: lt_sym {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_SYM";
@@ -90,7 +90,7 @@
             quick-tap-ms = <175>;
         };
 
-        /* Ordnet dem aktuellen Anschluss ein HOST_* zu, siehe zephyr/host_os.c. */
+        /* Assigns a HOST_* to the current endpoint, see zephyr/host_os.c. */
         host: host_os {
             compatible = "zmk,behavior-host-os";
             #binding-cells = <1>;
@@ -160,8 +160,8 @@
             label = "DISCONNECT_ALL";
         };
 
-/* wait/tap 5 ms: der ganze Umlaut dauert rund 50 ms statt 200 ms. Die langen
- * Makros haben sich mit dem naechsten Buchstaben und mit Shift verhakt. */
+/* wait/tap 5 ms: the whole umlaut takes about 50 ms instead of 200 ms. The long
+ * macros got tangled up with the next letter and with Shift. */
 #define CHAR_MACRO(name, lbl, ...)                                                                 \
     name: name {                                                                                   \
         compatible = "zmk,behavior-macro";                                                         \
@@ -240,7 +240,7 @@
             // |       |      |     |      |       |      |             |        |          |      |        |     |     |
             // |       |      | M-3 | M-RE | M-LI  | SHOT |             |  HOME  |   PGDN   | PGUP |  END   |     |     |
             // |       | GUI  | ALT | CTRL | SHIFT | CAPS |             |   <-   |    v     |  ^   |   ->   |     |     |
-            // |       | UNDO | CUT | COPY | PASTE | REDO |     |   |   | WORT<- | DEL WORT | DEL  | WORT-> |     |     |
+            // |       | UNDO | CUT | COPY | PASTE | REDO |     |   |   | WORD<- | DEL WORD | DEL  | WORD-> |     |     |
             bindings = <
 &trans  &trans     &trans     &trans      &trans        &trans                        &trans          &trans         &trans     &trans          &trans  &trans
 &trans  &none      &mkp MCLK  &mkp RCLK   &mkp LCLK     &screenshot                   &ok_line_start  &kp PAGE_DOWN  &kp PG_UP  &ok_line_end    &none   &none
@@ -267,7 +267,7 @@
 
         uml_layer {
             display-name = "Umlaut";
-            // UML kurz tippen, dann a / o / u / s / e. Mit Shift gross.
+            // Tap UML briefly, then a / o / u / s / e. With Shift for capital umlauts.
             bindings = <
 &trans  &trans               &trans   &trans  &trans  &trans                  &trans  &trans               &trans  &trans              &trans  &trans
 &trans  &trans               &trans   &euro   &trans  &trans                  &trans  &umlaut_behaviour_u  &trans  &umlaut_behavior_o  &trans  &trans
@@ -280,7 +280,7 @@
         sys_layer {
             display-name = "System";
             // | BTCLR | BT1 | BT2 | BT3 | BT4 | BT5 |                 | CLR ALL |      |      |      |     | DISC ALL |
-            // | BOOT  |     |     |     |     |     |                 |         | HELL-| HELL+|      |     |   BOOT   |
+            // | BOOT  |     |     |     |     |     |                 |         | BRI- | BRI+ |      |     |   BOOT   |
             // |       | WIN | MAC | LIN | IOS | AUTO|                 |  PREV   | VOL- | VOL+ | NEXT |     |          |
             // |       | EP1 | EP0 | EPT |     | OUT |     |     |     |         | MUTE | PLAY |      |     |          |
             bindings = <

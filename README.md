@@ -1,92 +1,92 @@
-# Lily58 Cirque: ZMK-Konfiguration
+# Lily58 Cirque: ZMK configuration
 
 [![Build ZMK](https://github.com/m42e/zmk-config/actions/workflows/build.yml/badge.svg)](https://github.com/m42e/zmk-config/actions/workflows/build.yml)
 
-[ZMK](https://zmk.dev)-Firmware (v0.3) für ein kabelloses, geteiltes
-[Lily58](https://github.com/kata0510/Lily58) mit Trackpad und Display.
+[ZMK](https://zmk.dev) firmware (v0.3) for a wireless split
+[Lily58](https://github.com/kata0510/Lily58) with a trackpad and a display.
 
-| | Links | Rechts |
+| | Left | Right |
 | --- | --- | --- |
 | Controller | nice!nano v2 | nice!nano v2 |
-| Zusatz | nice!view | Cirque-Pinnacle-Trackpad über I²C |
-| Rolle | Zentrale, verbindet sich per USB oder Bluetooth mit dem Host | Peripherie, sendet an die linke Hälfte |
+| Extra | nice!view | Cirque Pinnacle trackpad over I²C |
+| Role | Central, connects to the host over USB or Bluetooth | Peripheral, sends to the left half |
 
-## Tastenbelegung
+## Keymap
 
-![Tastenbelegung](keymap-drawer/lily58cirque.svg)
+![Keymap](keymap-drawer/lily58cirque.svg)
 
-Das Bild erzeugt [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
-bei jeder Änderung an [`config/lily58cirque.keymap`](config/lily58cirque.keymap) neu.
+[keymap-drawer](https://github.com/caksoylar/keymap-drawer) regenerates this
+image whenever [`config/lily58cirque.keymap`](config/lily58cirque.keymap) changes.
 
-| Taste | Layer | Inhalt |
+| Key | Layer | Contents |
 | --- | --- | --- |
-| `ESC` halten | Nav | Pfeile auf `HJKL`, links Modifier, Maustasten und Zwischenablage |
-| `ENTER` halten | Sym | Programmier-Symbole, das Trackpad scrollt |
-| `BSPC` oder `TAB` halten | Num | Ziffern auf der Grundreihe, F-Tasten darüber |
-| `ESC` + `BSPC` halten | System | Bluetooth, Betriebssystem, Medien, Bootloader |
-| `UML` tippen | Umlaut | Danach `A`, `O`, `U`, `S` oder `E` für ä, ö, ü, ß oder €, mit Shift Ä, Ö, Ü |
+| Hold `ESC` | Nav | Arrows on `HJKL`; modifiers, mouse buttons and clipboard on the left |
+| Hold `ENTER` | Sym | Programming symbols, the trackpad scrolls |
+| Hold `BSPC` or `TAB` | Num | Digits on the home row, F-keys above |
+| Hold `ESC` + `BSPC` | System | Bluetooth, operating system, media, bootloader |
+| Tap `UML` | Umlaut | Then `A`, `O`, `U`, `S` or `E` for ä, ö, ü, ß or €, with Shift for Ä, Ö, Ü |
 
-Im System-Layer wählen `1` bis `5` das Bluetooth-Profil, `B` wechselt zwischen
-USB- und Bluetooth-Ausgabe.
+In the System layer, `1` to `5` select the Bluetooth profile and `B` toggles
+between USB and Bluetooth output.
 
-## Betriebssystem-Erkennung
+## Operating system detection
 
-Kürzel wie Kopieren, Einfügen oder wortweises Springen und die Umlaute hängen
-vom Betriebssystem ab. Die Tastatur erkennt es beim Verbinden, merkt es sich
-getrennt für USB und jedes Bluetooth-Profil und zeigt es auf dem nice!view an.
+Umlauts and shortcuts such as copy, paste and moving by word depend on the
+operating system. The keyboard detects it on connect, remembers it separately for
+USB and each Bluetooth profile, and shows it on the nice!view.
 
-Nicht alle Systeme lassen sich unterscheiden: iOS erscheint als macOS,
-Desktop-Linux über Bluetooth als Windows. Von Hand korrigieren lässt sich das
-im System-Layer für den aktuellen Anschluss:
+Some systems cannot be told apart: iOS shows up as macOS, and desktop Linux over
+Bluetooth as Windows. To correct this by hand for the current connection, use the
+System layer:
 
-| Taste | Wirkung |
+| Key | Effect |
 | --- | --- |
-| `A` / `S` / `D` / `F` | Windows / macOS / Linux / iOS festlegen |
-| `G` | Festlegung löschen und neu erkennen |
+| `A` / `S` / `D` / `F` | Set Windows / macOS / Linux / iOS |
+| `G` | Clear the setting and detect again |
 
-Die Umlaute setzen am Host eine US-Belegung voraus:
+Umlauts require a US layout on the host:
 
-| System | Belegung |
+| System | Layout |
 | --- | --- |
 | Windows | US |
-| macOS, iOS | US oder ABC |
-| Linux | English (intl., with AltGr dead keys), also `us(altgr-intl)` |
+| macOS, iOS | US or ABC |
+| Linux | English (intl., with AltGr dead keys), i.e. `us(altgr-intl)` |
 
-## Bauen und flashen
+## Building and flashing
 
-GitHub Actions baut die Firmware bei Änderungen an der Konfiguration. Der
-Workflow [Build ZMK](https://github.com/m42e/zmk-config/actions/workflows/build.yml)
-lässt sich auch von Hand starten.
+GitHub Actions builds the firmware when the configuration changes. The
+[Build ZMK](https://github.com/m42e/zmk-config/actions/workflows/build.yml)
+workflow can also be started manually.
 
-1. Im gewünschten Lauf das Firmware-Artefakt herunterladen und entpacken.
-2. Eine Hälfte per USB anschließen und zweimal kurz Reset drücken.
-3. Die passende UF2 auf das Bootloader-Laufwerk kopieren, danach die andere
-   Hälfte mit demselben Firmwarestand flashen.
+1. Download the firmware artifact from the run you want and unpack it.
+2. Connect one half over USB and quickly press reset twice.
+3. Copy the matching UF2 to the bootloader drive, then flash the other half with
+   the same firmware version.
 
-| Build | Zweck |
+| Build | Purpose |
 | --- | --- |
-| `lily58cirque_left` | Linke Hälfte |
-| `lily58cirque_right` | Rechte Hälfte |
-| `lily58cirque_right_debug` | Rechte Hälfte mit ausführlichem USB-Log |
-| `settings_reset` | Löscht gespeicherte Einstellungen und Kopplungen |
+| `lily58cirque_left` | Left half |
+| `lily58cirque_right` | Right half |
+| `lily58cirque_right_debug` | Right half with verbose USB logging |
+| `settings_reset` | Erases stored settings and pairings |
 
-Hinweise zum Trackpad, zum USB-Log und zur Fehlersuche stehen in
-[CIRQUE.md](CIRQUE.md).
+See [CIRQUE.md](CIRQUE.md) for notes on the trackpad, USB logging and
+troubleshooting.
 
-## Aufbau
+## Structure
 
-| Pfad | Inhalt |
+| Path | Contents |
 | --- | --- |
-| `config/` | Keymap, Einstellungen und Abhängigkeiten (`west.yml`) |
-| `boards/shields/lily58cirque/` | Shield mit Pins, Trackpad und Split-Zuordnung |
-| `zephyr/` | Eigener Code: Betriebssystem-Erkennung, Anzeige, Trackpad-Start und Diagnose |
-| `dts/`, `include/` | Devicetree-Binding und Header dazu |
-| `keymap-drawer/` | Erzeugte Bilder der Belegung |
-| `build.yaml` | Build-Matrix |
+| `config/` | Keymap, settings and dependencies (`west.yml`) |
+| `boards/shields/lily58cirque/` | Shield with pins, trackpad and split mapping |
+| `zephyr/` | Custom code: operating system detection, display, trackpad startup and diagnostics |
+| `dts/`, `include/` | Devicetree binding and headers for it |
+| `keymap-drawer/` | Generated keymap images |
+| `build.yaml` | Build matrix |
 
-## Verwendete Projekte
+## Projects used
 
-- [halfdane/cirque-input-module](https://github.com/halfdane/cirque-input-module): Treiber für das Trackpad
-- [mentaldesk/oskey](https://github.com/mentaldesk/oskey): Tasten je nach Betriebssystem
+- [halfdane/cirque-input-module](https://github.com/halfdane/cirque-input-module): trackpad driver
+- [mentaldesk/oskey](https://github.com/mentaldesk/oskey): key bindings per operating system
 - [cormoran/zmk-feature-os-detection](https://github.com/cormoran/zmk-feature-os-detection):
-  Grundlage der Erkennung, MIT-Lizenz, siehe [`zephyr/LICENSE.os-detection`](zephyr/LICENSE.os-detection)
+  basis for the detection, MIT license, see [`zephyr/LICENSE.os-detection`](zephyr/LICENSE.os-detection)
