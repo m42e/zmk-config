@@ -15,6 +15,25 @@ movement. Tapping on the pad is enabled. As described in the
 split ID 0 connects the physical device on the right to the listener on the left
 over BLE. Only the left half sends HID reports to the host.
 
+## SoftTap alternative
+
+Pair the standard `lily58cirque_left.uf2` with either right-hand firmware.
+The standard `lily58cirque_right.uf2` uses the Pinnacle relative mode and
+hardware taps. Choose `lily58cirque_right_softtap.uf2` if movement works
+but the hardware button bits stay asserted. Only the right half changes.
+
+SoftTap converts absolute samples to relative movement. It reverses sensor Y
+before the shield swaps axes, correcting horizontal movement on the tested
+assembly. A contact lasting up to 210 ms with at most 40 units of travel
+on each axis from its starting point produces a left click. It ignores
+hardware button bits and retries the reset command up to four attempts.
+
+This variant retains USB logs and polling alongside DR interrupts, which
+can reduce battery life. Look for `SOFTTAP up` and `click=1` in the logs.
+The extra `cirque_softtap` shield applies `zephyr/softtap.patch` to a
+build-local copy of the Cirque driver using the `patch` utility. Recheck
+the patch when updating the pinned module in `config/west.yml`.
+
 ## Flashing and testing
 
 1. Update both halves to the same firmware version. For each half, connect it over
@@ -39,7 +58,7 @@ tio -l
 tio -b 115200 /dev/cu.usbmodemXXXX
 ```
 
-Before the driver initializes, both right-hand builds read the firmware ID and
+Before the driver initializes, all right-hand builds read the firmware ID and
 retry for about half a second if needed. In the debug build, log output starts
 after six seconds so that early driver messages remain visible over USB.
 `Before init: attempt=1` means that the pad responded on the first attempt. A
@@ -69,7 +88,7 @@ and pair again. A reset does not fix failed I²C access.
 
 ## DR interrupt and optional polling
 
-Both right-hand builds process movement via the DR interrupt on D1. In normal
+The standard and debug builds process movement via the DR interrupt on D1. In normal
 operation, the firmware does not poll the pad in addition.
 
 In an earlier hardware test, the trackpad delivered 53 movement packets over I²C

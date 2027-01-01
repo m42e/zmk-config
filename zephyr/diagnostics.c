@@ -1,6 +1,7 @@
 /* Only linked on the right with zmk-usb-logging. */
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zmk/split/peripheral.h>
@@ -49,13 +50,21 @@ static void probe(struct k_work *work) {
             LOG_ERR("0x2a FW_ID read failed: %d", rc);
         } else {
             LOG_INF("0x2a FW_ID=0x%02x version=0x%02x", id[0], id[1]);
-            /* Read STATUS1, SYS_CFG and FEED_CFG1 without clearing status. */
+#ifdef CONFIG_SHIELD_CIRQUE_SOFTTAP
+            uint8_t regs[4];
+            rc = i2c_burst_read_dt(&pad, 0xa2, regs, sizeof(regs));
+            if (!rc) {
+                LOG_INF("STATUS1=0x%02x SYS_CFG=0x%02x FEED_CFG1=0x%02x FEED_CFG2=0x%02x",
+                        regs[0], regs[1], regs[2], regs[3]);
+            }
+#else
             uint8_t regs[3];
             rc = i2c_burst_read_dt(&pad, 0xa2, regs, sizeof(regs));
             if (!rc) {
                 LOG_INF("STATUS1=0x%02x SYS_CFG=0x%02x FEED_CFG1=0x%02x",
                         regs[0], regs[1], regs[2]);
             }
+#endif
         }
     }
 }
@@ -88,6 +97,11 @@ int __wrap_zmk_split_peripheral_report_event(const struct zmk_split_transport_pe
     if (ev->type == ZMK_SPLIT_TRANSPORT_PERIPHERAL_EVENT_TYPE_INPUT_EVENT) {
         atomic_inc(&split_events);
         const __typeof__(ev->data.input_event) input = ev->data.input_event;
+#ifdef CONFIG_SHIELD_CIRQUE_SOFTTAP
+        if (input.type == INPUT_EV_REL && !rc) {
+            return rc;
+        }
+#endif
         LOG_INF("split id=%u type=%u code=%u value=%d sync=%u rc=%d",
                 input.reg, input.type, input.code, input.value, input.sync, rc);
     }

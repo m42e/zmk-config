@@ -67,6 +67,7 @@ workflow can also be started manually.
 | --- | --- |
 | `lily58cirque_left` | Left half |
 | `lily58cirque_right` | Right half |
+| `lily58cirque_right_softtap` | Alternative right half with software tap-to-click, polling and USB logs |
 | `lily58cirque_right_debug` | Right half with verbose USB logging |
 | `settings_reset` | Erases stored settings and pairings |
 

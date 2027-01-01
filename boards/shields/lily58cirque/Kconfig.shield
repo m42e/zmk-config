@@ -6,3 +6,6 @@ config SHIELD_LILY58CIRQUE_LEFT
 
 config SHIELD_LILY58CIRQUE_RIGHT
     def_bool $(shields_list_contains,lily58cirque_right)
+
+config SHIELD_CIRQUE_SOFTTAP
+    def_bool $(shields_list_contains,cirque_softtap)

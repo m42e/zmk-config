@@ -5,8 +5,10 @@ endif()
 if(CONFIG_SHIELD_LILY58CIRQUE_RIGHT)
   target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/pinnacle_startup.c)
   target_include_directories(app PRIVATE ${ZEPHYR_CIRQUE_INPUT_MODULE_MODULE_DIR}/drivers/input)
-  # Production uses the Pinnacle DR interrupt. Polling remains opt-in for
-  # diagnostics on boards where the interrupt line cannot be used.
+  if(CONFIG_SHIELD_CIRQUE_SOFTTAP)
+    include(${CMAKE_CURRENT_LIST_DIR}/softtap.cmake)
+  endif()
+  # SoftTap and diagnostic builds can poll alongside the DR interrupt.
   if(LILY58CIRQUE_ENABLE_POLLING)
     target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/pinnacle_poll.c)
   endif()
