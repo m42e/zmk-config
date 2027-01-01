@@ -31,7 +31,7 @@ hardware button bits and retries the reset command up to four attempts.
 This variant retains USB logs and polling alongside DR interrupts, which
 can reduce battery life. Look for `SOFTTAP up` and `click=1` in the logs.
 The extra `cirque_softtap` shield applies `zephyr/softtap.patch` to a
-build-local copy of the Cirque driver using the `patch` utility. Recheck
+build-local copy of the Cirque driver using `git apply`. Recheck
 the patch when updating the pinned module in `config/west.yml`.
 
 ## Flashing and testing

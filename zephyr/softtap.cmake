@@ -4,11 +4,17 @@ set(pinnacle_dir "${ZEPHYR_CIRQUE_INPUT_MODULE_MODULE_DIR}/drivers/input")
 set(original "${pinnacle_dir}/input_pinnacle.c")
 set(patched "${CMAKE_CURRENT_BINARY_DIR}/input_pinnacle.c")
 set(delta "${CMAKE_CURRENT_LIST_DIR}/softtap.patch")
-find_program(PATCH_TOOL patch REQUIRED)
+find_package(Git REQUIRED)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${original}" "${delta}")
-execute_process(COMMAND ${PATCH_TOOL} -s -F 0 -o "${patched}" "${original}" "${delta}"
+configure_file("${original}" "${patched}" COPYONLY)
+# Limit Git discovery to the build directory, including for in-tree builds.
+execute_process(
+  COMMAND ${CMAKE_COMMAND} -E env "GIT_CEILING_DIRECTORIES=${CMAKE_CURRENT_BINARY_DIR}"
+          "${GIT_EXECUTABLE}" apply --no-index -p0 "${delta}"
+  WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
   RESULT_VARIABLE patch_result)
-if(NOT patch_result EQUAL 0)
+file(READ "${patched}" patched_source)
+if(NOT patch_result EQUAL 0 OR NOT patched_source MATCHES "SOFTTAP up")
   message(FATAL_ERROR "Cannot apply SoftTap patch to the pinned Cirque driver")
 endif()
 set_source_files_properties("${original}" TARGET_DIRECTORY drivers__input
